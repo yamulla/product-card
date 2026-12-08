@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cards Training</title>
+    <title>Карточки товаров</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 class="catalog-title">Выбери свой продукт</h1>
+    <header class="catalog-header">
+      <h1 class="catalog-title" id="home">Выбери свой продукт</h1>
+      <button class="button button--outline" id="open-registration" type="button">Регистрация</button>
+    </header>
+    <main>
     <ul class="product-grid">
         <template id="product-card-template">
         <li class="product-card">
@@ -33,7 +37,81 @@
 </template>
   
     </ul>
+    </main>
+    <footer class="site-footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-about">
+          <a class="brand brand--footer" href="#home">Листва<span>.</span></a>
+          <p>Идеи, которые делают каждый день немного уютнее.</p>
+        </div>
 
- <script src="homework-10.js" type="module"></script>
+        <nav class="footer-nav" aria-label="Разделы сайта">
+          <h2>Навигация</h2>
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#footer">О проекте</a></li>
+            <li><a href="#subscribe">Рассылка</a></li>
+          </ul>
+        </nav>
+
+        <section class="footer-subscribe" id="subscribe" aria-labelledby="subscribe-title">
+          <h2 id="subscribe-title">Письмо с вдохновением</h2>
+          <p>Раз в неделю отправляем лучшие идеи на вашу почту.</p>
+          <form id="subscribe-form">
+            <label for="subscribe-email">Электронная почта</label>
+            <div class="subscribe-row">
+              <input id="subscribe-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              <button class="button button--accent" type="submit">Подписаться</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <small>© 2026 Листва. Все права защищены.</small>
+        <a href="mailto:hello@listva.example">hello@listva.example</a>
+      </div>
+    </footer>
+
+    <div class="overlay" id="registration-overlay" aria-hidden="true"></div>
+    <div class="modal" id="registration-modal" role="dialog" aria-modal="true" aria-labelledby="registration-title" aria-hidden="true">
+      <div class="modal-dialog">
+        <button class="modal-close" type="button" aria-label="Закрыть окно регистрации">×</button>
+        <p class="eyebrow">Присоединяйтесь</p>
+        <h2 id="registration-title">Регистрация</h2>
+        <p class="modal-description">Заполните все поля, чтобы создать аккаунт.</p>
+        <form id="registration-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="first-name">Имя</label>
+              <input id="first-name" name="firstName" type="text" placeholder="Анна" autocomplete="given-name" minlength="2" required />
+            </div>
+            <div class="form-field">
+              <label for="last-name">Фамилия</label>
+              <input id="last-name" name="lastName" type="text" placeholder="Иванова" autocomplete="family-name" minlength="2" required />
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="birth-date">Дата рождения</label>
+              <input id="birth-date" name="birthDate" type="date" min="1900-01-01" required />
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="login">Логин</label>
+              <input id="login" name="login" type="text" placeholder="anna_ivanova" autocomplete="username" minlength="3" pattern="[A-Za-z0-9_]+" title="Только латинские буквы, цифры и знак подчёркивания" required />
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="password">Пароль</label>
+              <input id="password" name="password" type="password" placeholder="Не менее 8 символов" autocomplete="new-password" minlength="8" required />
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="confirm-password">Повторите пароль</label>
+              <input id="confirm-password" name="confirmPassword" type="password" placeholder="Повторите пароль" autocomplete="new-password" minlength="8" required />
+            </div>
+          </div>
+          <p class="form-message" id="registration-message" role="alert" aria-live="assertive"></p>
+          <button class="button button--accent button--full" type="submit">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div>
+
+ <script src="main.js" type="module"></script>
 </body>
 </html>

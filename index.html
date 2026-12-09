@@ -6,8 +6,12 @@
     <title>Cards Training</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1 class="catalog-title">Выбери свой продукт</h1>
+<body id="top">
+    <main class="catalog" id="catalog">
+    <header class="catalog__header">
+        <h1 class="catalog-title">Выбери свой продукт</h1>
+        <button class="registration-open" id="registration-open" type="button">Регистрация</button>
+    </header>
     <ul class="product-grid">
         <template id="product-card-template">
         <li class="product-card">
@@ -33,7 +37,84 @@
 </template>
   
     </ul>
+    </main>
 
- <script src="homework-10.js" type="module"></script>
+    <footer class="site-footer" id="contacts">
+        <div class="site-footer__content">
+            <div class="site-footer__brand">
+                <p class="site-footer__logo">Product Cards</p>
+                <p class="site-footer__tagline">У Нас Самые Лучшие Продукты Для Кожи!</p>
+                <nav class="site-footer__socials" aria-label="Социальные сети">
+                    <a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.7c.2.7.4 1 1 1 .5 0 .8-.2 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.6.3 1.8-.9l3.1-14.7c.3-1.5-.6-2.2-2.1-1.6ZM8.1 13.5l10.7-6.8c.5-.3 1-.1.6.3l-8.8 8-.4 3.1-2.1-4.6Z"/></svg>
+                    </a>
+                    <a href="https://vk.com/" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9 18.5h1.4s.4 0 .6-.2c.2-.2.2-.5.2-.5s0-1.6.7-1.8c.7-.2 1.6 1.5 2.6 2.2.7.5 1.2.4 1.2.4h2.5s1.3-.1.7-1.1c-.1-.1-.4-.8-2.1-2.4-1.8-1.7-1.5-1.4.6-4.2 1.3-1.7 1.8-2.7 1.6-3.1-.1-.4-1-.3-1-.3h-2.8s-.2 0-.4.1c-.2.1-.3.3-.3.3s-.5 1.4-1.1 2.5c-1.3 2.2-1.8 2.3-2 2.2-.5-.3-.4-1.5-.4-2.3 0-2.5.4-3.5-.8-3.7-.4-.1-.7-.1-1.7-.1H10s-1.5 0-1.7.5c-.2.4.3 1.1.3 1.1s1.3 3.1 2.8 4.7c1.4 1.6 3.1 2.8 5.4 2.8Z" transform="translate(-3 -2) scale(1.15)"/></svg>
+                    </a>
+                </nav>
+            </div>
+
+            <form class="site-footer__subscribe" id="subscribe-form">
+                <label for="subscribe-email">Подпишись на наши акции:</label>
+                <div class="site-footer__form-row">
+                    <input id="subscribe-email" name="email" type="email" placeholder="Введи Email..." autocomplete="email" required>
+                    <button type="submit">Подписаться</button>
+                </div>
+            </form>
+
+            <nav class="site-footer__nav" aria-label="Быстрые ссылки">
+                <h2>Быстрые ссылки</h2>
+                <ul>
+                    <li><a href="#top">Главная</a></li>
+                    <li><a href="#catalog">Магазин</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="site-footer__bottom">
+            <span class="site-footer__divider" aria-hidden="true"></span>
+            <small>www.product-cards.com©all right reserve</small>
+        </div>
+    </footer>
+
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registration-title">
+        <div class="modal__panel">
+            <button class="modal__close" id="registration-close" type="button" aria-label="Закрыть окно регистрации">&times;</button>
+            <h2 id="registration-title">Регистрация</h2>
+            <form class="registration-form" id="registration-form" novalidate>
+                <div class="registration-form__row">
+                    <div class="registration-form__field">
+                        <label for="registration-first-name">Имя</label>
+                        <input id="registration-first-name" name="firstName" type="text" placeholder="Введите имя" autocomplete="given-name" minlength="2" maxlength="50" required>
+                    </div>
+                    <div class="registration-form__field">
+                        <label for="registration-last-name">Фамилия</label>
+                        <input id="registration-last-name" name="lastName" type="text" placeholder="Введите фамилию" autocomplete="family-name" minlength="2" maxlength="50" required>
+                    </div>
+                </div>
+                <div class="registration-form__field">
+                    <label for="registration-birth-date">Дата рождения</label>
+                    <input id="registration-birth-date" name="birthDate" type="date" autocomplete="bday" required>
+                </div>
+                <div class="registration-form__field">
+                    <label for="registration-login">Логин</label>
+                    <input id="registration-login" name="login" type="text" placeholder="От 3 до 20 символов" autocomplete="username" minlength="3" maxlength="20" required>
+                </div>
+                <div class="registration-form__field">
+                    <label for="registration-password">Пароль</label>
+                    <input id="registration-password" name="password" type="password" placeholder="Не меньше 8 символов" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="registration-form__field">
+                    <label for="registration-confirm-password">Повторите пароль</label>
+                    <input id="registration-confirm-password" name="confirmPassword" type="password" placeholder="Повторите пароль" autocomplete="new-password" minlength="8" required>
+                </div>
+                <p class="registration-form__message" id="registration-message" role="alert"></p>
+                <button class="registration-form__submit" type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+ <script src="homework-11.js" type="module"></script>
 </body>
 </html>

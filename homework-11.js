@@ -72,12 +72,13 @@ registrationOpen.addEventListener('click', openRegistration);
 registrationClose.addEventListener('click', resetRegistration);
 
 modal.element.addEventListener('click', (event) => {
-  if (event.target === modal.element) closeRegistration();
+  if (event.target === modal.element) {
+    closeRegistration();
+  }
 });
 
 document.addEventListener('keydown', (event) => {
   if (!modal.isOpen()) return;
-
   if (event.key === 'Escape') {
     closeRegistration();
     return;

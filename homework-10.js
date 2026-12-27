@@ -28,27 +28,27 @@ cardsToRender.forEach(card => {
 
 });
 }
-//Задание 4
+// Задание 4
 const nameToDescription = cards.reduce((acc, card) => {
-    acc.push({ [card.name]: card.description })
+    acc.push({ [card.name]: card.description });
     return acc;
 
 }, []);
-//Задание 5
+// Задание 5
+
 console.log(nameToDescription);
 const count = getCardsCount();
 renderCards(cards.slice(0, count));
 
 
 function getCardsCount() {
-    const answer = prompt("Сколько карточек отобразить? От 1 до 5")
-    const count = Number(answer);
-    if (count >= 1 && count <= 5) {
+  const answer = prompt("Сколько карточек отобразить? От 1 до 5");
+  const count = Number(answer);
+
+  if (count >= 1 && count <= 5) {
     return count;
-}
-else {
+  } else {
     alert("Нужно ввести число от 1 до 5!");
     return getCardsCount();
-}
-
+  }
 }
